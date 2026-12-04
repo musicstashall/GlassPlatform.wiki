@@ -28,6 +28,8 @@ sequenceDiagram
   UI->>UI: COM drain obj == 0 + locks == 0
   UI-->>GC: ShutdownPhaseUiDone (4)
   GC->>TB: CANCEL_TIMERS (0x906) + XAML_SHUTDOWN (0x901)
+  TB->>TB: приборка активной и брошенной (stash g_pending*) TAP-сессий:<br/>RestoreAllFills + Unadvise + Release; «пустой lParam» = stash не было
+  TB->>TB: COM drain obj == 0 (~2.5 s: PeekMessage + CoFreeUnusedLibraries)
   TB-->>GC: IsShutdownComplete, не более 1.5 s
   GC->>EX: XAML_SHUTDOWN (0x801) + CHROME_REDRAW (0x803)
   EX-->>GC: Unadvise / Restore при активном S0
@@ -53,7 +55,7 @@ sequenceDiagram
 |---|---|---|
 | **S0** | `explorer.exe`: `BeginExplorerShellChromeRestore()` | `explorerframe` `ExtendFrame/DWM` → passthrough, пока XAML-поверхности активны |
 | 1–4 | `UICompat` (3 → 4) | `WM_GLASS_UI_XAML_SHUTDOWN` на STA IXDE, COM drain `obj == 0 && locks == 0` (≤ 5 s), `IsComplete` ≤ 1.5 s |
-| 2 | `TaskbarCompat` | `CANCEL_TIMERS` + `XAML_SHUTDOWN`, `RestoreAllFills`, `UnadviseWait`; строго **до** `ExplorerCompat` |
+| 2 | `TaskbarCompat` | `CANCEL_TIMERS` + `XAML_SHUTDOWN`, `RestoreAllFills`, `UnadviseWait` — для активной и брошенной (`g_pending*`) TAP-сессий, COM drain `obj == 0` (~2.5 s, паритет UICompat); строго **до** `ExplorerCompat` |
 | 3 | `ExplorerCompat` | `XAML_SHUTDOWN` + `CHROME_REDRAW` на STA, до снятия `GlassCore` |
 | 4 | `GlassCore` (1 → 2) | `CallGlassCoreShutdown()` под SEH H54, `WM_GLASS_ANIM_DETACH` + `Wait(∞)`, `Hooks::Uninstall()` 33 Detours |
 | 5–6 | `WndCompat` (5 → 6) | `PostMessage(WM_GLASS_DETACH_*)` → `RemoveWindowSubclass` → `Wait(∞)` → `g_hookInstalled = false` |

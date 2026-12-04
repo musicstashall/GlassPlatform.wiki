@@ -48,4 +48,29 @@ flowchart BT
 `kIncreasedCornerRadiusDip = 16`, `MaxRound = h/2`, `kZonePadXMaxRound = 12`.
 Симулятор панели задач с живым переключением этих трёх параметров есть только на сайте.
 
+## Self-heal TAP/Advise (12.12.2026)
+
+Обход дерева патчит поверхности даже без TAP-сессии (записи пишутся в реестры
+панелей), но стекло включает только `SetSite` → `Advise`. До 12.12 неудачный
+`Advise` (`E_UNEXPECTED`/SEH в IXDE-потоке) оставляла патчи висеть без сессии:
+повтор не запускался (`kTrayIxdeRetryTimerId` был без обработчика), а при стопе
+платформы «пустой» стоп ничего не восстанавливал. Маркеры такой ситуации в логе:
+`«WM_GLASS_TASKBAR_XAML_SHUTDOWN: пустой lParam, Taskbar TAP отсутствует»` +
+`«Shutdown: nothing to stop»`; инцидент 12.12.2026 (explorer PID 9608) —
+VTC-walk успел запатчить `MenuFlyout`/`HoverFlyout`, `Rectangle` остался pending.
+
+Теперь при неудаче `SetSite`/`Advise` сессия (watcher + VTS) уходит в stash
+(`g_pendingWatcher`/`g_pendingVts`), а `RetryPendingSession` повторяет `Advise`
+таймером `kTrayIxdeRetryTimerId` с бэкоффом 2 → 20 с (2·2ⁿ, шаг ≤ 20 с):
+
+- успех → сессия публикуется, флаг `IXDE_OK` уходит в `InjectMap` (точка «Task»
+  зеленеет без перезапуска платформы, см. [14](14-glasssettings-ui-indicators));
+- стоп платформы до успеха → `TakePendingSession()` забирает stash в
+  `ShutdownActiveWatcher`: `RestoreAllFills` + `Unadvise` (defensive) + `Release`,
+  затем COM drain — см. [10](10-unload).
+
+Лог повтора: `«Повтор TAP/Advise после неудачного старта (self-heal)»`,
+`«Retry: Advise/TAP не удался — попытка N …»`,
+`«Retry: TAP не был установлен — повтор невозможен»`.
+
 Источник: [docs.html · раздел 06](https://glass-platform.ru/docs.html) · ← [05](05-window-classifier) · → [07](07-appcontainer)
