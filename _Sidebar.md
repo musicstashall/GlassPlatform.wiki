@@ -3,7 +3,7 @@
 - [Главная](Home)
 - [История изменений](Changelog)
   - [Unreleased](Changelog-Unreleased)
-<!-- releases -->
+  <!-- releases -->
   - [2.0.0.0133](Changelog-2.0.0.0133)
   - [2.0.0.0131](Changelog-2.0.0.0131)
   - [2.0.0.0127](Changelog-2.0.0.0127)
