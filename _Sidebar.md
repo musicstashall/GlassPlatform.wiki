@@ -1,12 +1,6 @@
 **GlassPlatform**
 
 - [Главная](Home)
-- [История изменений](Changelog)
-  - [Unreleased](Changelog-Unreleased)
-  <!-- releases -->
-  - [2.0.0.0133](Changelog-2.0.0.0133)
-  - [2.0.0.0131](Changelog-2.0.0.0131)
-  - [2.0.0.0127](Changelog-2.0.0.0127)
 - [01 · Обзор системы](01-overview)
 - [02 · Инициализация и ветвление](02-init)
 - [03 · Движок перехватов и отрисовки](03-hooks-pipeline)
@@ -35,3 +29,14 @@
 - [Документация на сайте](https://glass-platform.ru/docs.html)
 - [Инструкции](https://glass-platform.ru/help.html)
 - [Исходники](https://github.com/musicstashall/GlassPlatform)
+
+---
+
+**История изменений**
+
+- [Все выпуски](Changelog)
+  - [Unreleased](Changelog-Unreleased)
+  <!-- releases -->
+  - [2.0.0.0133](Changelog-2.0.0.0133)
+  - [2.0.0.0131](Changelog-2.0.0.0131)
+  - [2.0.0.0127](Changelog-2.0.0.0127)
