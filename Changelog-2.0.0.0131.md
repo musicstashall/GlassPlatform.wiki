@@ -1,18 +1,18 @@
-### Добавлено
+### Added
 
-* **GlassSetup:** выбор русского или английского языка до запуска мастера и понятный статус запуска. При сбое WebView2 установщик повторяет запуск с ограниченным числом попыток и сохраняет нативный резервный интерфейс. После обновления Windows 10 до Windows 11 GlassSettings предлагает открыть кэшированный Setup для восстановления или обновления.
-* **GlassSettings:** режимы запуска служб и задач — «Авто», «Вручную» и «Отключена». Отключённая служба или задача не запускается побочно; переключатель OpenGlass сохраняет выбранное положение во время запуска и остановки.
-* **Анимация оттенка окон:** для поддерживаемых SWCA-эффектов на Windows 10 и Windows 11 можно включить плавный переход оттенка при активации окна и выбрать длительность от 100 до 400 мс.
-* В GlassSettings добавлены подсказки и индикация параметров, которые одновременно влияют на окна и всплывающие элементы.
+* **GlassSetup:** choose Russian or English before launching the wizard, with a clearer startup status. If WebView2 fails, the installer retries a limited number of times and retains the native fallback UI. After upgrading Windows 10 to Windows 11, GlassSettings offers to open the cached Setup to repair or update the installation.
+* **GlassSettings:** startup modes for services and tasks—Automatic, Manual, and Disabled. A disabled service or task is never started as a side effect; the OpenGlass toggle retains its selected state while starting or stopping.
+* **Window tint animation:** supported SWCA effects on Windows 10 and Windows 11 can smoothly transition tint when a window activates; duration can be set from 100 to 400 ms.
+* GlassSettings now indicates settings that affect both windows and popup elements and provides related tooltips.
 
-### Исправлено и улучшено
+### Fixed and improved
 
-* **Backdrop Windows 10:** восстановлено применение фона к окнам Проводника; исправлены открытие и анимация выпадающих окон, включая списки ComboBox и элементы панели задач. Устранены связанные с переходами чёрные кадры, просветы и неверная заливка.
-* **GlassSettings на Windows 10:** стабилизирована отрисовка собственного окна в режимах «Системный», «Акрил» и «Размытие» — при запуске, смене темы и изменении размера; сохранены системные ограничения и резервный непрозрачный фон.
-* **Windows 11:** для поддерживаемых акриловых SWCA-эффектов ET4/ET5 добавлен акриловый заголовок окна.
-* Исправлена отрисовка стеклянных меню панели задач, в том числе подсветки пунктов и главного меню при открытии вложенных меню. Устранены отдельные случаи непрозрачной заливки меню, кнопок и диалогов; исправлено отображение текста дерева Диспетчера устройств. Распознавание фона меню-бара по текущей геометрии исправлено для Windows 10 (build 18363, x64).
-* Повышена надёжность TaskbarCompat: патчирование панели задач повторяется после неудачного старта, а при остановке платформы меню восстанавливаются и модуль корректно выгружается. Также исправлено восстановление системного вида постоянных всплывающих подсказок после остановки.
-* Исправлена проверка и обслуживание MSI на Windows 10 для компонентов, предназначенных только для Windows 11; ошибки запуска обслуживания теперь показываются вместо молчаливого отказа.
-* Исправлена индикация несохранённых настроек в GlassSettings на Windows 10, которая могла постоянно отображаться без фактических изменений.
-* Улучшена совместимость окон Проводника с OpenGlass: сохранение рамки и корректное применение/снятие фона Glass при запуске и остановке платформы.
-* При сетевом сбое самообновления GlassSetup теперь можно повторить проверку или продолжить работу с текущей версией Setup. Проверки целостности и подписи загруженных файлов по-прежнему обязательны.
+* **Windows 10 backdrop:** restored backdrop application to Explorer windows; fixed dropdown opening and animation, including ComboBox lists and taskbar elements. Fixed transition-related black frames, gaps, and incorrect fills.
+* **GlassSettings on Windows 10:** stabilized rendering of its own window in System, Acrylic, and Blur modes during startup, theme changes, and resizing, while retaining system constraints and an opaque fallback.
+* **Windows 11:** added an Acrylic titlebar for supported SWCA Acrylic effects ET4/ET5.
+* Fixed glass taskbar menus, including item highlighting and the main menu when opening nested menus. Fixed some opaque fills in menus, buttons, and dialogs; corrected Device Manager tree text. Fixed menu-bar background detection using current geometry on Windows 10 (build 18363, x64).
+* Improved TaskbarCompat reliability: taskbar patching retries after startup failure, and menus are restored and the module unloaded correctly when the platform stops. Also fixed restoration of the system appearance for persistent tooltips after shutdown.
+* Fixed MSI verification and maintenance on Windows 10 for components intended only for Windows 11; maintenance launch errors are now shown instead of silently ignored.
+* Fixed the unsaved-settings indicator in GlassSettings on Windows 10, which could remain visible when nothing had changed.
+* Improved Explorer compatibility with OpenGlass: preserve the frame and correctly apply/remove the Glass backdrop when the platform starts and stops.
+* After a network failure during self-update, GlassSetup can retry the check or continue with the current Setup version. Integrity and signature checks for downloaded files remain mandatory.

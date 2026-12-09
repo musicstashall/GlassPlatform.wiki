@@ -1,6 +1,6 @@
-[Невыпущенные изменения — Unreleased](Changelog-Unreleased)
+[Unreleased changes](Changelog-Unreleased)
 
-## Выпуски
+## Releases
 
 <!-- releases -->
 - [2.0.0.0133](Changelog-2.0.0.0133)

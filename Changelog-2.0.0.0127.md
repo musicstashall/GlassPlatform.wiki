@@ -1,5 +1,3 @@
-Подробный перечень изменений этого выпуска не сохранился в исходном журнале.
-Первоначальное описание содержало только состав комплекта; изменения не восстанавливаются предположениями.
+The detailed change list for this release was not preserved in the original changelog. The initial description contained only the package contents; changes are not reconstructed by guesswork.
 
-Точные версии пакетов и хеши доступны в `version.json`, приложенном к
-[релизу 2.0.0.0127](https://github.com/musicstashall/GlassPlatform/releases/tag/v2.0.0.0127).
+Exact package versions and hashes are available in `version.json`, attached to [release 2.0.0.0127](https://github.com/musicstashall/GlassPlatform/releases/tag/v2.0.0.0127).

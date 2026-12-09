@@ -1,20 +1,20 @@
 <!-- Unreleased -->
 
-### Добавлено
+### Added
 
-* **Символы отладки платформы:** отдельные необязательные MSI-пакеты x64 и x86 с PDB для модулей Glass Platform. Они доступны для ручного выбора и не предлагаются как обязательные или рекомендуемые при первой установке; для уже установленных символов предлагается обновление при выходе новой версии. Символы OpenGlass и SecureUxTheme в эти пакеты не входят.
+* **Platform debug symbols:** separate optional x64 and x86 MSI packages containing PDBs for Glass Platform modules. They can be selected manually and are not offered as required or recommended during first installation; updates are offered when newer symbols are available. OpenGlass and SecureUxTheme symbols are not included.
 
-### Исправлено и улучшено
+### Fixed and improved
 
-* **Повторная проверка и загрузка в GlassSetup:** единая кнопка с компактной стрелкой повтора для ошибок загрузки и проверки каталога, без декоративного круга. При наведении стрелка слегка поворачивается; учитывается настройка уменьшения анимации.
-* **Недоступные пакеты:** карточки сохраняют обычное оформление и позволяют повторить проверку доступности, не выделяясь специальным цветом или общей полупрозрачностью.
-* **Обслуживание символов:** пакеты включены в план установки, обновления, удаления и отката вместе с каталогом релиза.
+* **Retrying checks and downloads in GlassSetup:** a unified compact retry-arrow button for download and catalog-verification errors, without a decorative circle. The arrow rotates slightly on hover; the reduced-motion setting is respected.
+* **Unavailable packages:** cards retain their normal appearance and allow availability checks to be retried without special colors or global translucency.
+* **Symbol maintenance:** symbol packages are included in installation, update, removal, and rollback planning alongside the release directory.
 
-### Установка и обновление
+### Installation and updates
 
-* **GlassSetup при совместной установке Glass и OpenGlass:** после успешного запуска x64- и x86-компонентов публикация OpenGlass Resources больше не запускает повторную процедуру восстановления хостов. Убраны ложное предупреждение о неудачном перезапуске ранее работавшего компонента и лишнее ожидание до 60 секунд.
+* **GlassSetup installing Glass and OpenGlass together:** after x64 and x86 components start successfully, publishing OpenGlass Resources no longer triggers a redundant host-recovery procedure. Removed a false warning about restarting an already-running component and an unnecessary wait of up to 60 seconds.
 
-### Сборка и публикация
+### Build and publishing
 
-* Символы обновляются после Release-сборки изменённых модулей платформы. Проверяются соответствие DLL/EXE и PDB, состав и конфигурация пакета; неизменившийся комплект не перепаковывается, полный Rebuild пересоздаёт его.
-* **Публикация выпусков:** подробная история ведётся в Wiki, невыпущенные изменения — в разделе Unreleased. После успешной публикации проверенные записи автоматически переносятся в раздел версии; параллельные правки защищены от перезаписи. В Releases остаются краткое описание, важные предупреждения и ссылки на подробную историю и сравнение версий.
+* Symbols are updated after Release builds of changed platform modules. DLL/EXE-to-PDB matches, package contents, and configuration are verified; unchanged packages are not repacked, while a full Rebuild recreates them.
+* **Release publishing:** detailed history is maintained in the Wiki, with unreleased changes in Unreleased. After successful publication, verified entries are moved automatically to the version page; concurrent edits are protected against overwrites. GitHub Releases retain a short summary, important warnings, and links to the full history and version comparison.
