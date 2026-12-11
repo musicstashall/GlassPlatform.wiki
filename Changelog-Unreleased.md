@@ -2,9 +2,13 @@
 
 ### Added
 
+* **Per-user reflection canvases:** generated reflection textures are isolated by Windows account and display configuration.
+
 * **Platform debug symbols:** separate optional x64 and x86 MSI packages containing PDBs for Glass Platform modules. They can be selected manually and are not offered as required or recommended during first installation; updates are offered when newer symbols are available. OpenGlass and SecureUxTheme symbols are not included.
 
 ### Fixed and improved
+
+* **Dynamic reflection colors:** Windows Accent and dark/light theme presets now refresh automatically when the corresponding setting changes.
 
 * **Retrying checks and downloads in GlassSetup:** a unified compact retry-arrow button for download and catalog-verification errors, without a decorative circle. The arrow rotates slightly on hover; the reduced-motion setting is respected.
 * **Unavailable packages:** cards retain their normal appearance and allow availability checks to be retried without special colors or global translucency.
