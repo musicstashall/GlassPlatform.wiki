@@ -37,7 +37,7 @@ flowchart TB
 
 The UI offers ET 0–8 on Windows 11 and limits Windows 10 to 0–4. Root defaults are ET 6 on Windows 11 and ET 4 on Windows 10; popup defaults are ET 5 and ET 4, respectively. On Windows 10, explicitly configured ET 5–8 fall back to legacy Acrylic. On Windows 11, ET 6/8 fall back to Acrylic before build 22621. For ET 7, the legacy Mica attribute is written on builds 22001–22620 and `DWMWA_SYSTEMBACKDROP_TYPE` (`DWMSBT_MAINWINDOW`) from build 22621. Build 22000 matches neither Mica-attribute path and is not converted to Acrylic by the code. `GradientColor` is not used for ET 6–8 when a system backdrop is selected.
 
-`GradientColor` is stored as `AARRGGBB` and converted to the `ACCENT_POLICY` format for SWCA. Root effect and color can differ for active and inactive windows. `SeparateActiveInactive=1` enables separate values; `0` reads only `Root\\`. If unset, state-specific values enable automatic detection. In split mode, `Root\\Active` / `Root\\Inactive` takes precedence and missing values fall back to `Root\\`.
+`GradientColor` is stored as `AARRGGBB` and converted to the `ACCENT_POLICY` format for SWCA. Root effect and color can differ for active and inactive windows. `SeparateActiveInactive=1` enables separate values; `0` reads only `Root\\`. If unset, state-specific values enable automatic detection. In split mode, `Root\\Active` / `Root\\Inactive` takes precedence and missing values fall back to `Root\\`. `GlassDrawThemeConstantAlpha` uses the same state resolution and falls back to the default `255`; scope and rendering are described in [16](16-element-transparency).
 
 ## Root backdrop and OpenGlass
 

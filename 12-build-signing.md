@@ -7,7 +7,7 @@
 | `01 · GlassCore.msi` | `GlassCompat`, `GlassCore`, `WndCompat`, Win11 IXDE DLLs (x64 + x86) | Required; signals active injections through `GlassStop` before replacement |
 | `02 · GlassHost64.msi` | 64-bit `Rundll32` host + autorun task | Main hook channel for 64-bit processes |
 | `03 · GlassHost32.msi` | 32-bit host for WOW64 applications | Supports 32-bit Win32 programs |
-| `04 · GlassSettings.msi` | .NET 8 / WinUI 3 app + `LogViewer` | Start menu shortcut and `.glassbackup` association |
+| `04 · GlassSettings.msi` | .NET 9 / WinUI 3 app + `LogViewer` | Start menu shortcut and `.glassbackup` association |
 | `05 · GlassShellExt.msi` | Explorer COM extension + `GlassShellSparse` | Optional; MSIX Sparse Identity for Windows 11 menus |
 
 ## Signing

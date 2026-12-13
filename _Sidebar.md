@@ -16,6 +16,7 @@
 - [14 · TaskbarCompat: what `DiagTaskbar` means](14-glasssettings-ui-indicators)
 - [12 · Build and signing](12-build-signing)
 - [13 · OpenGlass textures](13-openglass-textures)
+- [16 · Element transparency](16-element-transparency)
 
 ---
 

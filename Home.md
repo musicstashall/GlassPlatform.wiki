@@ -34,6 +34,7 @@ Browse the [full change history](Changelog), including [Unreleased changes](Chan
 | 13 | [OpenGlass reflection textures and `ReflectionTextureService`](13-openglass-textures) | Mermaid · flowchart |
 | 14 | [TaskbarCompat UI indicator and the meaning of `DiagTaskbar`](14-glasssettings-ui-indicators) | — |
 | 15 | [`SetWindowBackdrop`: effects, Windows 10 clipping, and transitions](15-set-window-backdrop) | Mermaid · flowchart; `rcBlur` geometry in text |
+| 16 | [Element transparency: constant alpha for theme parts](16-element-transparency) | Mermaid · flowchart; registry state resolution in text |
 
 ## Website and GitHub
 
@@ -41,7 +42,7 @@ The documentation is available on two platforms for different reading workflows;
 
 | Document | Website | GitHub |
 |---|---|---|
-| 13-section technical documentation | [docs.html](https://glass-platform.ru/docs.html) — interactive diagrams, branch/role filters, simulators | [this Wiki](Home) — the same sections as text and Mermaid diagrams |
+| Technical documentation | [docs.html](https://glass-platform.ru/docs.html) — interactive diagrams, branch/role filters, simulators | [this Wiki](Home) — the same sections as text and Mermaid diagrams |
 | `HKCU\\Software\\StanislavKa\\GlassPlatform` registry settings | [registry.html](https://glass-platform.ru/registry.html) — search, override tables, section filters | [`docs/registry.md`](https://github.com/musicstashall/GlassPlatform/blob/master/docs/registry.md) — Markdown source and Git history |
 | Build signatures and coverage | No dedicated website page | [`docs/signing.md`](https://github.com/musicstashall/GlassPlatform/blob/master/docs/signing.md) |
 | Installation and configuration | [help.html](https://glass-platform.ru/help.html) | — |
