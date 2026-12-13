@@ -13,10 +13,13 @@
 * **Retrying checks and downloads in GlassSetup:** a unified compact retry-arrow button for download and catalog-verification errors, without a decorative circle. The arrow rotates slightly on hover; the reduced-motion setting is respected.
 * **Unavailable packages:** cards retain their normal appearance and allow availability checks to be retried without special colors or global translucency.
 * **Symbol maintenance:** symbol packages are included in installation, update, removal, and rollback planning alongside the release directory.
+* **Dragged download cards:** The dragged card now mirrors the source card’s download progress and state in real time.
 
 ### Installation and updates
 
 * **GlassSetup installing Glass and OpenGlass together:** after x64 and x86 components start successfully, publishing OpenGlass Resources no longer triggers a redundant host-recovery procedure. Removed a false warning about restarting an already-running component and an unnecessary wait of up to 60 seconds.
+* **OpenGlass update warnings:** Risk warnings now follow the offered version, so a new version does not inherit the risk of the previously installed version.
+* **OpenGlass startup:** After a selected install or update, Setup now attempts to start OpenGlass on older Windows versions too. The DWM guard is armed before startup; normal safety checks and quarantine still apply.
 
 ### Build and publishing
 
