@@ -70,4 +70,29 @@ For a Windows 10 Explorer shell root, `ShouldPreserveWin10ExplorerChromeForOpenG
 
 Animation settings `Root\\StateTintAnimation` and `Root\\StateTintAnimationDuration` control supported active/inactive tint transitions. The complete backdrop application matrix, Windows 10 clipping geometry, Acrylic kick, Windows 11 titlebar path, and animation flow are documented in [section 15](15-set-window-backdrop). For every registry key and its inheritance rules, see the [registry reference](https://github.com/musicstashall/GlassPlatform/blob/master/docs/registry.md).
 
+## Crash reporting and Windows notifications (`GlassSettings` & `Crashes`)
+
+Crash-dump report generation and Windows Notification Center integration are opt-in (off by default) and store their settings under `HKCU\Software\StanislavKa\GlassPlatform\GlassSettings` (validated by `Shared::RegistrySanity`), while dump location overrides live under `Crashes`:
+
+| Value | Type | Default | Description |
+|---|---|---|---|
+| `Crashes\DumpFolder` | `REG_SZ` / `REG_EXPAND_SZ` | `%LOCALAPPDATA%\GlassPlatform\Crashes` | Minidump directory override. Lookup order: `Crashes\DumpFolder` → `GlassPlatform\DumpFolder` → `HKCU\Software\Glass\CrashGuard\DumpFolder` → default path. |
+| `CrashReportEnabled` | `DWORD` | `0` | Master opt-in switch for crash report generation in `GlassSettings` and host auto-reporting (`HostCrashAutoReport`). |
+| `CrashReportAllowWinDbgDownload` | `DWORD` | `0` | Permits using installed Microsoft WinDbg (`cdb.exe`) for dump analysis. |
+| `CrashReportAllowSymbolDownload` | `DWORD` | `0` | Permits downloading Microsoft public symbols and SHA-256-verified `GlassSymbols-{x64,x86}.zip` PDB archives (matched by RSDS `GUID+Age`) into `%SystemDrive%\Symbols`. |
+| `CrashReportAutoGenerate` | `DWORD` | `0` | While `CrashReportEnabled=1`, instructs the platform host (`HostCrashAutoReport`) to automatically generate `<dump>.report.txt` in `%LOCALAPPDATA%\GlassPlatform\Reports` for new minidumps (excluding processes listed in `ignore.txt`). |
+| `CrashReportIncludeSystemInfo` | `DWORD` | `1` | Includes OS and installed product versions in crash reports. |
+| `CrashReportIncludeModules` | `DWORD` | `1` | Includes loaded modules and PDB RSDS identifiers in crash reports. |
+| `CrashReportIncludeExtendedContext` | `DWORD` | `1` | Includes `MINIDUMP_USER_STREAM` `0x474C0001` (`GlassCrashSnapshotV1`), unloaded modules, hook/overlay hints, `.managed.log`, and raw stack `CALL` candidates. |
+| `CrashReportRedactUserPaths` | `DWORD` | `1` | Redacts `%USERPROFILE%` and `\Users\<name>\` segments in generated reports. |
+| `WindowsNotificationsEnabled` | `DWORD` | `0` | Enables Windows Notification Center toast notifications for auto-generated crash reports and pending product updates (`GlassPlatform`, `OpenGlass`, `SecureUxTheme`), and allows `HostCrashAutoReport` to trigger background update checks according to `UpdateCheckInterval`. |
+| `GlassUpdateNotifiedVersion` | `REG_SZ` | — | Last pending `GlassPlatform` version already notified via Windows toast. |
+| `OpenGlassUpdateNotifiedVersion` | `REG_SZ` | — | Last pending `OpenGlass` update identity already notified via Windows toast. |
+| `SecureUxThemeUpdateNotifiedVersion` | `REG_SZ` | — | Last pending `SecureUxTheme` version already notified via Windows toast. |
+
+For unpackaged WinUI 3 toast activation, `GlassSettings` (`WindowsNotificationService`) also registers two per-user keys under `HKCU\Software\Classes\`:
+
+- `AppUserModelId\StanislavKa.GlassPlatform.Settings` (`DisplayName`, `IconBackgroundColor`, `IconUri`)
+- `glassplatform-settings` (`(Default)`, `URL Protocol`, `shell\open\command` → `"<GlassSettings.exe>" --uri "%1"`)
+
 Source: [docs.html · section 09](https://glass-platform.ru/docs.html) · ← [08](08-ipc) · → [10](10-unload)
