@@ -13,7 +13,7 @@
 - [15 · `SetWindowBackdrop` (effects, Win10, animation)](15-set-window-backdrop)
 - [10 · Safe unload](10-unload)
 - [11 · Tools and shell integration](11-tools)
-- [14 · TaskbarCompat: what `DiagTaskbar` means](14-glasssettings-ui-indicators)
+- [14 · TaskbarCompat and XAML VisualTree UI indicators](14-glasssettings-ui-indicators)
 - [12 · Build and signing](12-build-signing)
 - [13 · OpenGlass textures](13-openglass-textures)
 - [16 · Element transparency](16-element-transparency)
