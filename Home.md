@@ -32,7 +32,7 @@ Browse the [full change history](Changelog), including [Unreleased changes](Chan
 | 11 | [GlassShellExt, LogViewer, GlassSettings, and service/task modes](11-tools) | — |
 | 12 | [Build, five installer MSI packages, and signing](12-build-signing) | — |
 | 13 | [OpenGlass reflection textures and `ReflectionTextureService`](13-openglass-textures) | Mermaid · flowchart |
-| 14 | [TaskbarCompat UI indicator and the meaning of `DiagTaskbar`](14-glasssettings-ui-indicators) | — |
+| 14 | [TaskbarCompat and XAML VisualTree UI indicators](14-glasssettings-ui-indicators) | — |
 | 15 | [`SetWindowBackdrop`: effects, Windows 10 clipping, and transitions](15-set-window-backdrop) | Mermaid · flowchart; `rcBlur` geometry in text |
 | 16 | [Element transparency: constant alpha for theme parts](16-element-transparency) | Mermaid · flowchart; registry state resolution in text |
 

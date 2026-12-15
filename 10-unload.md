@@ -22,7 +22,7 @@ sequenceDiagram
   UI-->>GC: ShutdownPhaseUiDone (4)
   GC->>TB: CANCEL_TIMERS (0x906) + XAML_SHUTDOWN (0x901)
   TB->>TB: ShutdownActiveWatcher<br/>active and pending TAP sessions
-  TB->>TB: RestoreAllFills → Unadvise → Release
+  TB->>TB: RestoreAllFills → Unadvise; Release only after confirmed detachment, otherwise retain refs
   TB->>TB: COM drain<br/>scheduled delays 0.5+1+1.5+2+2.5 s
   TB-->>GC: IsShutdownComplete, up to 1.5 s
   GC->>EX: XAML_SHUTDOWN (0x801) + CHROME_REDRAW (0x803)
@@ -49,13 +49,20 @@ sequenceDiagram
 |---|---|---|
 | **S0** | `explorer.exe`: `BeginExplorerShellChromeRestore()` | `explorerframe` `ExtendFrame/DWM` becomes passthrough while XAML surfaces remain active |
 | 1–4 | `UICompat` (3 → 4) | `WM_GLASS_UI_XAML_SHUTDOWN` on STA IXDE; COM drain `obj == 0 && locks == 0` (≤ 5 s); `IsComplete` ≤ 1.5 s |
-| 2 | `TaskbarCompat` | `CANCEL_TIMERS` + `XAML_SHUTDOWN`; active and pending TAP sessions run `RestoreAllFills` → `Unadvise` → `Release`, strictly **before** `ExplorerCompat` |
+| 2 | `TaskbarCompat` | `CANCEL_TIMERS` + `XAML_SHUTDOWN`; active and pending TAP sessions run `RestoreAllFills` → `Unadvise`; release only after confirmed detachment, strictly **before** `ExplorerCompat` |
 | 3 | `ExplorerCompat` | `XAML_SHUTDOWN` + `CHROME_REDRAW` on STA, before removing `GlassCore` |
 | 4 | `GlassCore` (1 → 2) | `CallGlassCoreShutdown()` under SEH H54; `WM_GLASS_ANIM_DETACH` + `Wait(∞)`; `Hooks::Uninstall()` removes registered hooks; `IATRegistry::Shutdown()` releases trampoline pages |
 | 5–6 | `WndCompat` (5 → 6) | `PostMessage(WM_GLASS_DETACH_*)` → `RemoveWindowSubclass` → `Wait(∞)` → `g_hookInstalled = false` |
 | 6 | `FreeLibrary` + H71/H72 | H91 `ScanStaleCallbacksBeforeFree`, then `FreeLibrary` (Core → Explorer → Taskbar → UI → Wnd); H71 waits ≤ 30 s for early `HostShutdown`; H72 sends `PostThreadMessage(WM_NULL)` when `inFlight == 0` |
 
-`ShutdownActiveWatcher` handles both active and pending TAP sessions. If the stash is being used by `SetSite`/retry, cleanup is left to the owning thread after its stop check. An empty `lParam` on a shutdown message does not prove that no pending stash existed.
+`ShutdownActiveWatcher` handles both active and pending TAP sessions. Each session
+runs `RestoreAllFills` before `UnadviseVisualTreeChange`. Creator references are
+released only when detachment succeeds; if `Unadvise` fails or cannot be
+confirmed, references are retained and `TaskbarCompat.dll` must remain mapped so
+a still-live XAML callback cannot enter released code. If the pending stash is
+being used by `SetSite`/retry, cleanup is left to the owning thread after its
+shutdown check. An empty `lParam` on a shutdown message does not prove that no
+pending stash existed.
 
 After waiting up to 8 s for the IXDE install thread, `TaskbarCompat` drains COM. Five scheduled delays (`500 + 1000 + 1500 + 2000 + 2500 ms`) total 7.5 s with `PeekMessage` and `CoFreeUnusedLibraries`. Once `objectCount` and `serverLocks` reach zero, an additional 2-second idle/message pump and recheck run: the loop exits early if counts remain zero, and continues remaining rounds if they rebound. Therefore `~2.5 s` is not the total COM-drain duration.
 
