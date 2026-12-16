@@ -15,6 +15,7 @@
 
 ### Fixed and improved
 
+* **Application icons:** Changed application icons.
 * **OpenGlass theme atlases:** Curated the atlas catalog to 12 working theme pairs with clean display names, removing broken entries and fixing layout margins and shadow corners.
 * **Stylization atlas previews:** Native atlas thumbnails and the Stylization preview now render complete 1:1 DWM-scale windows with real frame borders, caption buttons, and drop shadows in larger 4-column collection cards.
 * **Report a problem dialog layout and links:** Fixed the dialog footer divider to span edge to edge without horizontal insets, and added a direct GitHub issue link alongside the Telegram chat link when the feedback endpoint is unavailable.
