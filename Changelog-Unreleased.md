@@ -1,5 +1,9 @@
 <!-- Unreleased -->
 
+### Added
+
+- **Taskbar icon animations:** Added an icon animation option for the taskbar: three hover animation effects (Sway, Jump, Wave) plus two additional effects — an attention pulse and a bounce on app launch or activation.
+
 ### Fixed and improved
 
 - **Crash reports:** Added evidence-based crash attribution that distinguishes Glass module presence from participation in the exception path. The report viewer suppresses report actions when a complete module inventory and recovered stack show no Glass involvement; incomplete or conflicting evidence remains inconclusive.
