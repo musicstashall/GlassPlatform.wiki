@@ -2,6 +2,7 @@
 
 ### Added
 
+- **GlassUIStudio (experimental, in development):** Started a standalone WinUI 3 studio for creating `.glasspatch` files: HWND-only window tree and non-activating Probe overlay, x64/x86 separation for targets and patches, local and GitHub patch catalog, temporary preview rules, API-call tracing through a bundled probe agent, and classification fixes for custom `Afx:*`/`WTL_*`/`ATL:*` classes, forced popup kinds, and live control reattachment. Auto preview, shared-memory session, in-core trace/runtime, and the two-column studio UI are still in progress; GlassUIStudio is not included in Setup yet.
 - **Taskbar icon animations:** Added an icon animation option for the taskbar: three hover animation effects (Sway, Jump, Wave) plus two additional effects — an attention pulse and a bounce on app launch or activation.
 
 ### Fixed and improved
